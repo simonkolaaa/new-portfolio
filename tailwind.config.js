@@ -8,6 +8,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
+        serif: ["'Instrument Serif'", 'Georgia', 'serif'],
         sans: ['var(--font-sans)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },

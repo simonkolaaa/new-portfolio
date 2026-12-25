@@ -1,11 +1,18 @@
 import React from 'react';
-import { Shield, Github, Instagram, Mail } from 'lucide-react';
-import { assetUrl, CONTACT_EMAIL, GITHUB_URL, INSTAGRAM_URL, OWNER_NAME } from '../../consts';
+import { Github, Instagram, Mail, ArrowUpRight } from 'lucide-react';
+import {
+  assetUrl,
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  INSTAGRAM_URL,
+  OWNER_NAME,
+  ROADMAP_URL,
+} from '../../consts';
 import { useExperience } from '../../context/ExperienceContext';
 import { RouteLink } from '../../context/RouterContext';
 
 export const SiteFooter: React.FC = () => {
-  const { language } = useExperience();
+  const { language, nameFontSwapping } = useExperience();
 
   return (
     <footer className="relative max-w-6xl mx-auto px-4 md:px-10 pt-10 pb-24 border-t border-[var(--color-border)]">
@@ -16,8 +23,12 @@ export const SiteFooter: React.FC = () => {
             className="font-display text-sm font-bold text-[var(--color-text)] inline-flex items-center gap-2"
           >
             <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: 'var(--color-accent)' }}
+              className="w-2 h-2 rounded-full transition-transform duration-200 ease-out"
+              style={{
+                backgroundColor: 'var(--color-accent)',
+                transform: nameFontSwapping ? 'scale(1.55)' : 'scale(1)',
+                boxShadow: nameFontSwapping ? '0 0 0 4px var(--color-glow)' : '0 0 0 0 transparent',
+              }}
               aria-hidden="true"
             />
             <span>{OWNER_NAME}</span>
@@ -27,14 +38,6 @@ export const SiteFooter: React.FC = () => {
               ? 'Creative Full-Stack Developer, AI Architect & Digital Designer · Italia.'
               : 'Creative Full-Stack Developer, AI Architect & Digital Designer · Italy.'}
           </p>
-          <div className="flex items-center gap-1.5 text-[11px] pt-1">
-            <Shield className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
-            <span>
-              {language === 'it'
-                ? 'Solo storage tecnico locale · Font self-hosted · Zero cookie di profilazione.'
-                : 'Technical storage only · Self-hosted fonts · Zero profiling cookies.'}
-            </span>
-          </div>
         </div>
 
         <nav
@@ -56,6 +59,15 @@ export const SiteFooter: React.FC = () => {
           <RouteLink to="/contatti" className="hover:text-[var(--color-text)] transition-colors">
             {language === 'it' ? 'Contatti' : 'Contact'}
           </RouteLink>
+          <a
+            href={ROADMAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-[var(--color-text)] transition-colors"
+          >
+            <span>Roadmaps</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -92,7 +104,7 @@ export const SiteFooter: React.FC = () => {
 
       <div className="mt-8 pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-[var(--color-muted)]">
         <div>
-          © {new Date().getFullYear()} {OWNER_NAME} · {language === 'it' ? 'Titolare:' : 'Controller:'} {OWNER_NAME}
+          © {new Date().getFullYear()} {OWNER_NAME}
         </div>
         <div className="flex flex-wrap items-center gap-5">
           <a

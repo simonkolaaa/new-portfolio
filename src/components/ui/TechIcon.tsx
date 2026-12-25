@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Sparkles } from 'lucide-react';
+import { Code2, Database, Sparkles } from 'lucide-react';
 import { BRAND_ICONS } from '../../data/techIcons';
 import type { TechIconKey } from '../../data/site-data';
 
@@ -21,6 +21,15 @@ export const TechIcon: React.FC<TechIconProps> = ({
       <Code2
         className={className}
         style={{ color: colored ? 'var(--color-accent)' : 'currentColor' }}
+        aria-hidden="true"
+      />
+    );
+  }
+  if (iconKey === 'sql') {
+    return (
+      <Database
+        className={className}
+        style={{ color: colored ? '#3B82F6' : 'currentColor' }}
         aria-hidden="true"
       />
     );

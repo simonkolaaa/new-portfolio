@@ -29,7 +29,7 @@ export const PageShell: React.FC<PageShellProps> = ({ children, className = '' }
   return (
     <div
       ref={ref}
-      className={`relative max-w-6xl mx-auto px-4 md:px-10 pt-28 pb-20 ${className}`}
+      className={`relative max-w-6xl mx-auto px-4 md:px-10 pt-28 md:pt-32 pb-20 ${className}`}
     >
       {children}
     </div>

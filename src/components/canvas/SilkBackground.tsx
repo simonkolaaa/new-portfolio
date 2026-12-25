@@ -73,18 +73,18 @@ const SILK_FRAGMENT_SHADER = /* glsl */ `
     float ribbon = smoothstep(0.32, 0.82, silk);
     float crest = pow(smoothstep(0.48, 0.9, sin(silk * 9.0 - t * 2.0 + mouseDist * 1.2) * 0.5 + 0.5), 3.0);
 
-    // Blend intensity tuned for crisp text contrast in both dark & light mode
-    float silkStrength = (uIsLight > 0.5 ? 0.16 : 0.28) * (0.75 + uAmplitude * 0.55);
-    float crestStrength = (uIsLight > 0.5 ? 0.11 : 0.18) + uWavePulse * 0.1;
+    // Blend intensity tuned for crisp WCAG AA/AAA text contrast in both dark & light mode
+    float silkStrength = (uIsLight > 0.5 ? 0.09 : 0.15) * (0.7 + uAmplitude * 0.45);
+    float crestStrength = (uIsLight > 0.5 ? 0.06 : 0.10) + uWavePulse * 0.06;
 
     vec3 col = uBgColor;
     col = mix(col, uLineColor, ribbon * silkStrength);
     col = mix(col, uGlowColor, crest * crestStrength);
-    col = mix(col, uGlowColor, mouseHalo * (uIsLight > 0.5 ? 0.1 : 0.16));
+    col = mix(col, uGlowColor, mouseHalo * (uIsLight > 0.5 ? 0.05 : 0.08));
 
     // Gentle top-center ambient lift
     float topGlow = exp(-length((uv - vec2(0.5, 0.92)) * vec2(1.3, 2.2)) * 1.5);
-    col = mix(col, uLineColor, topGlow * (uIsLight > 0.5 ? 0.08 : 0.14));
+    col = mix(col, uLineColor, topGlow * (uIsLight > 0.5 ? 0.04 : 0.07));
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -114,10 +114,11 @@ export const SilkBackground: React.FC = () => {
   const targetGlow = useMemo(() => new THREE.Color(), []);
 
   useFrame((_, delta) => {
+    if (typeof document !== 'undefined' && document.hidden) return;
     const dt = Math.min(delta, 0.05);
     const inter = interactionRef.current;
     const cfg = preset.shaderUniforms;
-    const motionFactor = prefersReducedMotion ? 0.12 : 1.0;
+    const motionFactor = prefersReducedMotion ? 0.0 : 1.0;
 
     inter.wavePulse = THREE.MathUtils.lerp(inter.wavePulse, 0, dt * 2.2);
 

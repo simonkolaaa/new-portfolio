@@ -7,6 +7,7 @@ import { useRecentGitHubRepos } from '../hooks/useRecentGitHubRepos';
 import { useExperience } from '../context/ExperienceContext';
 import { RouteLink } from '../context/RouterContext';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
+import { CaseStudyVisual } from '../components/ui/CaseStudyVisual';
 import { PageShell } from '../components/ui/PageShell';
 import { InteractiveCard } from '../components/ui/InteractiveCard';
 import { TechIcon } from '../components/ui/TechIcon';
@@ -45,11 +46,25 @@ export const ProjectsPage: React.FC = () => {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
               Portfolio
             </p>
             <h1 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight">
-              {language === 'it' ? 'Progetti & Case Study' : 'Projects & Case Studies'}
+              {language === 'it' ? (
+                <>
+                  Progetti &amp;{' '}
+                  <span className="font-serif italic font-normal text-[1.12em]">
+                    Case Study
+                  </span>
+                </>
+              ) : (
+                <>
+                  Projects &amp;{' '}
+                  <span className="font-serif italic font-normal text-[1.12em]">
+                    Case Studies
+                  </span>
+                </>
+              )}
             </h1>
             <p className="text-sm md:text-base text-[var(--color-muted)] leading-relaxed">
               {language === 'it'
@@ -86,71 +101,90 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Selected Case Studies */}
       <section className="grid grid-cols-1 gap-6">
-        {works.map((work) => (
-          <InteractiveCard
-            key={work.id}
-            className="p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:border-[var(--color-accent)]"
-            style={{ borderRadius: preset.typography.borderRadius }}
-          >
-            <div className="space-y-3 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
-                <span className="text-[var(--color-accent)]">{work.index}</span>
-                <span>{work.category[language]}</span>
-                <span>· {work.year}</span>
-              </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">
-                {work.title}
-              </h2>
-              <p className="text-sm text-[var(--color-muted)] leading-relaxed">
-                {work.description[language]}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {work.stack.map((tech) => (
-                  <span
-                    key={tech.name}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[11px] border"
+        {works.map((work) => {
+          const isGitHubLink = work.link.includes('github.com');
+          return (
+            <InteractiveCard
+              key={work.id}
+              className="flex flex-col lg:flex-row items-stretch hover:border-[var(--color-accent)] group"
+              style={{ borderRadius: preset.typography.borderRadius }}
+            >
+              <CaseStudyVisual
+                workId={work.id}
+                className="aspect-[16/10] lg:aspect-auto lg:min-h-[230px] lg:w-[300px] xl:w-[320px] shrink-0 border-b lg:border-b-0 lg:border-r"
+              />
+
+              <div className="flex-1 p-6 md:p-7 flex flex-col xl:flex-row xl:items-center justify-between gap-6 min-w-0">
+                <div className="space-y-3 max-w-2xl min-w-0">
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
+                    <span className="text-[var(--color-accent)]">{work.index}</span>
+                    <span className="font-sans">{work.category[language]}</span>
+                    <span>· {work.year}</span>
+                  </div>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">
+                    {work.title}
+                  </h2>
+                  <p className="text-sm text-[var(--color-muted)] leading-relaxed">
+                    {work.description[language]}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {work.stack.map((tech) => (
+                      <span
+                        key={tech.name}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 font-sans text-xs font-medium text-[var(--color-muted)] border"
+                        style={{
+                          borderColor: 'var(--color-border)',
+                          backgroundColor: 'var(--color-panel-subtle)',
+                          borderRadius: '6px',
+                        }}
+                      >
+                        {tech.iconKey && (
+                          <TechIcon
+                            iconKey={tech.iconKey}
+                            colored={false}
+                            className="w-3.5 h-3.5 text-[var(--color-muted)]"
+                          />
+                        )}
+                        <span>{tech.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap xl:flex-col gap-2.5 shrink-0">
+                  <RouteLink
+                    to={`/progetti/${work.id}`}
+                    className="px-5 min-h-[44px] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90 whitespace-nowrap"
                     style={{
-                      borderColor: 'var(--color-border)',
-                      backgroundColor: 'var(--color-panel-subtle)',
-                      borderRadius: '6px',
+                      backgroundColor: 'var(--color-accent)',
+                      color: 'var(--color-on-accent)',
+                      borderRadius: '8px',
                     }}
                   >
-                    {tech.iconKey && <TechIcon iconKey={tech.iconKey} className="w-3.5 h-3.5" />}
-                    <span>{tech.name}</span>
-                  </span>
-                ))}
+                    <span>{language === 'it' ? 'Apri case study' : 'Read case study'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </RouteLink>
+                  <a
+                    href={work.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 min-h-[44px] text-sm font-medium border inline-flex items-center justify-center gap-2 hover:border-[var(--color-accent)] transition-colors whitespace-nowrap"
+                    style={{
+                      borderColor: 'var(--color-border)',
+                      borderRadius: '8px',
+                    }}
+                  >
+                    {isGitHubLink && (
+                      <TechIcon iconKey="github" colored={false} className="w-4 h-4" />
+                    )}
+                    <span>{isGitHubLink ? 'GitHub' : 'Live Demo'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
-              <RouteLink
-                to={`/progetti/${work.id}`}
-                className="px-5 min-h-[44px] text-sm font-medium inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                style={{
-                  backgroundColor: 'var(--color-accent)',
-                  color: 'var(--color-on-accent)',
-                  borderRadius: '8px',
-                }}
-              >
-                <span>{language === 'it' ? 'Apri case study' : 'Read case study'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </RouteLink>
-              <a
-                href={work.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 min-h-[44px] text-sm font-medium border inline-flex items-center justify-center gap-2 hover:border-[var(--color-accent)] transition-colors"
-                style={{
-                  borderColor: 'var(--color-border)',
-                  borderRadius: '8px',
-                }}
-              >
-                <span>{language === 'it' ? 'Link esterno' : 'External link'}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </InteractiveCard>
-        ))}
+            </InteractiveCard>
+          );
+        })}
       </section>
 
       {/* GitHub Profile Spotlight & Open Source Repos (Auto-updating Latest 6) */}
@@ -239,7 +273,7 @@ export const ProjectsPage: React.FC = () => {
             href={profile.htmlUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 min-h-[44px] text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 shadow-lg"
+            className="w-full sm:w-auto px-5 min-h-[44px] text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 shadow-lg"
             style={{
               backgroundColor: 'var(--color-accent)',
               color: 'var(--color-on-accent)',
@@ -254,26 +288,9 @@ export const ProjectsPage: React.FC = () => {
 
         {/* Section Header (auto-updating, no manual refresh button) */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
-              <GitBranch className="w-4 h-4" />
-              <span>{language === 'it' ? 'Repository GitHub' : 'GitHub Repositories'}</span>
-            </div>
-            {source === 'live' && (
-              <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[10px] text-[var(--color-muted)]"
-                style={{
-                  borderColor: 'var(--color-border)',
-                  backgroundColor: 'var(--color-panel-subtle)',
-                }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: 'var(--color-accent)' }}
-                />
-                <span>{language === 'it' ? 'Live · Ultimi 6' : 'Live · Latest 6'}</span>
-              </span>
-            )}
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+            <GitBranch className="w-4 h-4" />
+            <span>{language === 'it' ? 'Repository GitHub' : 'GitHub Repositories'}</span>
           </div>
 
           <a
@@ -361,7 +378,7 @@ export const ProjectsPage: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="font-mono text-[11px] flex items-center justify-between gap-2 pt-3 border-t border-[var(--color-border)]">
+                    <div className="font-mono text-[11px] flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--color-border)]">
                       <div className="flex items-center gap-2.5 text-[var(--color-muted)] min-w-0">
                         {updatedLabel && <span className="shrink-0">{updatedLabel}</span>}
                         {repo.stars > 0 && (

@@ -9,8 +9,8 @@ export interface BreadcrumbItem {
 
 export const Breadcrumb: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) => {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8">
-      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--color-muted)]">
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex flex-wrap items-center gap-1.5 font-sans text-xs text-[var(--color-muted)]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (

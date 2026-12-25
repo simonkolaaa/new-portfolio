@@ -28,6 +28,15 @@ export const SceneCanvas: React.FC = () => {
         </Suspense>
       </Canvas>
 
+      {/* Subtle central radial vignette so free-standing text stays ultra-legible */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-colors duration-500"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 64% at 50% 42%, var(--color-vignette) 0%, transparent 100%)',
+        }}
+      />
+
       {/* Ultra-subtle architectural dot pattern for crisp editorial depth */}
       <div
         className="absolute inset-0 pointer-events-none transition-opacity duration-500"

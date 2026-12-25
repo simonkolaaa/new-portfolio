@@ -74,7 +74,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(23, 26, 36, 0.94)',
         panelSubtle: 'rgba(255, 255, 255, 0.045)',
         text: '#F8FAFC',
-        muted: '#94A3B8',
+        muted: '#B4BDCB',
         accent: '#3B82F6',
         accentSecondary: '#E2E8F0',
         onAccent: '#FFFFFF',
@@ -87,7 +87,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(248, 250, 252, 0.98)',
         panelSubtle: 'rgba(15, 23, 42, 0.04)',
         text: '#0F172A',
-        muted: '#475569',
+        muted: '#3F4D63',
         accent: '#2563EB',
         accentSecondary: '#334155',
         onAccent: '#FFFFFF',
@@ -129,7 +129,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(24, 24, 28, 0.94)',
         panelSubtle: 'rgba(255, 255, 255, 0.045)',
         text: '#FAFAFA',
-        muted: '#A1A1AA',
+        muted: '#B8B8C2',
         accent: '#FFFFFF',
         accentSecondary: '#D4D4D8',
         onAccent: '#09090B',
@@ -142,7 +142,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(255, 255, 255, 0.98)',
         panelSubtle: 'rgba(9, 9, 11, 0.04)',
         text: '#09090B',
-        muted: '#52525B',
+        muted: '#3F3F46',
         accent: '#09090B',
         accentSecondary: '#3F3F46',
         onAccent: '#FAFAFA',
@@ -160,7 +160,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
       wheelMultiplier: 1.0,
     },
     shaderUniforms: {
-      uWaveAmplitude: 0.38,
+      uWaveAmplitude: 0.5,
       uWaveFrequency: 0.38,
       uWaveSpeed: 0.38,
       uColorSurface: '#18181B',
@@ -184,7 +184,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(26, 20, 48, 0.94)',
         panelSubtle: 'rgba(255, 255, 255, 0.045)',
         text: '#F8FAFC',
-        muted: '#94A3B8',
+        muted: '#B4BDCB',
         accent: '#8B5CF6',
         accentSecondary: '#E2E8F0',
         onAccent: '#FFFFFF',
@@ -239,7 +239,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(32, 25, 17, 0.94)',
         panelSubtle: 'rgba(255, 255, 255, 0.045)',
         text: '#F8FAFC',
-        muted: '#A8A29E',
+        muted: '#BEB6AE',
         accent: '#F59E0B',
         accentSecondary: '#E7E5E4',
         onAccent: '#090A0F',
@@ -294,7 +294,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
         surfaceElevated: 'rgba(34, 18, 25, 0.94)',
         panelSubtle: 'rgba(255, 255, 255, 0.045)',
         text: '#F8FAFC',
-        muted: '#94A3B8',
+        muted: '#B4BDCB',
         accent: '#F43F5E',
         accentSecondary: '#E2E8F0',
         onAccent: '#FFFFFF',
@@ -338,7 +338,7 @@ export const AESTHETIC_PRESETS: Record<PresetId, AestheticPresetDefinition> = {
   },
 };
 
-export const DEFAULT_PRESET_ID: PresetId = 'cobalt';
+export const DEFAULT_PRESET_ID: PresetId = 'monochrome';
 
 export function getEffectiveShaderUniforms(
   preset: AestheticPresetDefinition,
@@ -386,6 +386,10 @@ export function applyAestheticCSSVariables(
   root.style.setProperty('--color-on-accent', palette.onAccent);
   root.style.setProperty('--color-border', palette.border);
   root.style.setProperty('--color-glow', palette.glow);
+  root.style.setProperty(
+    '--color-vignette',
+    resolvedTheme === 'dark' ? 'rgba(9, 10, 15, 0.58)' : 'rgba(255, 255, 255, 0.45)'
+  );
   root.style.setProperty('--font-display', preset.typography.fontDisplay);
   root.style.setProperty('--font-sans', preset.typography.fontSans);
   root.style.setProperty('--font-mono', preset.typography.fontMono);

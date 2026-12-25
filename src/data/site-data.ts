@@ -105,6 +105,7 @@ export interface GitHubRepoItem {
 export interface TechnicalSkill {
   name: string;
   category: 'Backend' | 'Frontend' | 'Systems & Data' | 'Tooling';
+  level: 'core' | 'exploring';
   tag: string;
   iconKey: TechIconKey;
   usageSummary: LocalizedText;
@@ -156,8 +157,8 @@ export const SITE_DATA = {
 
   hero: {
     summary: {
-      it: 'Sviluppo applicazioni web full-stack, architetture multi-agente AI e sistemi backend ad alte prestazioni unendo ingegneria solida e interfacce curate.',
-      en: 'I build full-stack web applications, multi-agent AI architectures, and high-performance backend systems combining solid engineering with refined interfaces.',
+      it: 'Sviluppo applicazioni web full-stack, architetture con AI e sistemi backend ad alte prestazioni unendo ingegneria solida e interfacce curate.',
+      en: 'I build full-stack web applications, AI-powered architectures, and high-performance backend systems combining solid engineering with refined interfaces.',
     },
     taglines: {
       it: [
@@ -260,8 +261,8 @@ export const SITE_DATA = {
       en: 'About Me',
     },
     message: {
-      it: 'Sono diplomato in Informatica con 80/100 con una forte passione per lo sviluppo web e le architetture backend. Nel corso dei miei studi e dei miei progetti personali ho approfondito linguaggi e framework come Python, Flask, HTML, CSS, JavaScript, TypeScript, SQL e diversi strumenti DevOps. Sto espandendo costantemente le mie competenze verso il frontend moderno con React, interfacce 3D performanti in Three.js/WebGL e linguaggi di sistema come Rust e Go.',
-      en: 'I graduated in Computer Science with 80/100 and a strong passion for web development and backend architectures. Throughout my studies and personal projects, I have worked deeply with Python, Flask, HTML, CSS, JavaScript, TypeScript, SQL, and DevOps tooling. I am continuously expanding my skillset toward modern React frontends, performant Three.js/WebGL visuals, and system languages like Rust and Go.',
+      it: 'Ciao sono Simon. Progetto e sviluppo applicazioni web full-stack, architetture con IA e servizi backend unendo ingegneria solida e cura per l’interfaccia. Lavoro principalmente con Python, Flask, React, TypeScript e SQL, integrando workflow automatizzati e strumenti di sviluppo moderni, mentre approfondisco Rust, Go e grafica interattiva WebGL/Three.js per sistemi sempre più veloci.',
+      en: 'Hi, I’m Simon. I design and build full-stack web applications, AI-powered architectures, and backend services combining solid engineering with refined UI craft. I mainly work with Python, Flask, React, TypeScript, and SQL alongside modern automation workflows, while deepening Rust, Go, and interactive WebGL/Three.js graphics for ever-faster systems.',
     },
     facts: [
       {
@@ -288,16 +289,16 @@ export const SITE_DATA = {
       {
         id: 'cs-studies',
         role: {
-          it: 'Studente di Informatica',
-          en: 'Computer Science Student',
+          it: 'Linguaggi & Core Stack',
+          en: 'Languages & Core Stack',
         },
         date: {
-          it: 'Fino al 2026',
-          en: 'Until 2026',
+          it: 'Quotidiano',
+          en: 'Daily',
         },
         description: {
-          it: 'Percorso formativo incentrato su programmazione backend, sviluppo web, basi di dati relazionali, algoritmi e progettazione software.',
-          en: 'Academic path focused on backend engineering, web development, relational databases, algorithms, and software design.',
+          it: 'Sviluppo quotidiano full-stack tra backend Python/Flask, interfacce React/TypeScript, database relazionali SQL e sperimentazione con Rust e Go.',
+          en: 'Day-to-day full-stack engineering across Python/Flask backends, React/TypeScript interfaces, relational SQL databases, and Rust/Go exploration.',
         },
         tools: [
           { name: 'Python', iconKey: 'python' },
@@ -546,7 +547,7 @@ export const SITE_DATA = {
       id: 'high-performance-systems',
       index: '03',
       filterKey: 'systems',
-      title: 'High-Performance Systems & Tooling',
+      title: 'Systems & Tooling',
       subtitle: {
         it: 'Automazione Backend, Database & Diagnostica Tecnica',
         en: 'Backend Automation, Databases & Technical Diagnostics',
@@ -707,6 +708,7 @@ export const SITE_DATA = {
       {
         name: 'Python',
         category: 'Backend',
+        level: 'core',
         tag: 'AI Agents · Backend · Automation',
         iconKey: 'python',
         usageSummary: {
@@ -718,6 +720,7 @@ export const SITE_DATA = {
       {
         name: 'React',
         category: 'Frontend',
+        level: 'core',
         tag: 'UI Architecture · SPA',
         iconKey: 'react',
         usageSummary: {
@@ -729,6 +732,7 @@ export const SITE_DATA = {
       {
         name: 'TypeScript',
         category: 'Frontend',
+        level: 'core',
         tag: 'Type-Safe Applications',
         iconKey: 'typescript',
         usageSummary: {
@@ -740,6 +744,7 @@ export const SITE_DATA = {
       {
         name: 'Flask',
         category: 'Backend',
+        level: 'core',
         tag: 'REST APIs · Microservices',
         iconKey: 'flask',
         usageSummary: {
@@ -751,39 +756,43 @@ export const SITE_DATA = {
       {
         name: 'Rust',
         category: 'Systems & Data',
+        level: 'exploring',
         tag: 'Memory-Safe Systems',
         iconKey: 'rust',
         usageSummary: {
           it: 'Esplorazione e sviluppo di tool CLI e componenti orientati a prestazioni e sicurezza.',
           en: 'Building CLI tooling and components focused on performance and memory safety.',
         },
-        relatedProjects: ['High-Performance Systems & Tooling'],
+        relatedProjects: ['Systems & Tooling'],
       },
       {
         name: 'Go',
         category: 'Systems & Data',
+        level: 'exploring',
         tag: 'Concurrent Tooling',
         iconKey: 'go',
         usageSummary: {
           it: 'Servizi backend concorrenti leggeri e utility di supporto infrastrutturale.',
           en: 'Lightweight concurrent backend services and infrastructure utilities.',
         },
-        relatedProjects: ['High-Performance Systems & Tooling'],
+        relatedProjects: ['Systems & Tooling'],
       },
       {
         name: 'SQL',
         category: 'Systems & Data',
+        level: 'core',
         tag: 'SQLite · Relational Modeling',
         iconKey: 'sql',
         usageSummary: {
           it: 'Progettazione schemi relazionali, query strutturate, vincoli di integrità e join.',
           en: 'Relational schema design, structured queries, integrity constraints, and joins.',
         },
-        relatedProjects: ['High-Performance Systems & Tooling', 'Progetto_5M'],
+        relatedProjects: ['Systems & Tooling', 'Progetto_5M'],
       },
       {
         name: 'Three.js / WebGL',
         category: 'Frontend',
+        level: 'exploring',
         tag: 'Interactive Shaders · R3F',
         iconKey: 'threejs',
         usageSummary: {
@@ -795,6 +804,7 @@ export const SITE_DATA = {
       {
         name: 'Tailwind CSS',
         category: 'Frontend',
+        level: 'core',
         tag: 'Design Systems · Responsive',
         iconKey: 'tailwind',
         usageSummary: {
@@ -806,6 +816,7 @@ export const SITE_DATA = {
       {
         name: 'Git',
         category: 'Tooling',
+        level: 'core',
         tag: 'GitHub · CI/CD · Docker',
         iconKey: 'git',
         usageSummary: {

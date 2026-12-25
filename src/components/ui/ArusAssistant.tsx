@@ -201,16 +201,21 @@ export const ArusAssistant: React.FC = () => {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close Arus AI Assistant' : 'Open Arus AI Assistant'}
-        className="ml-auto flex items-center gap-2 px-3.5 min-h-[44px] border backdrop-blur-md text-xs font-medium hover:border-[var(--color-text)] transition-colors shadow-sm"
+        aria-label={isOpen ? 'Chiudi Arus AI' : 'Apri Arus AI'}
+        className="ml-auto flex items-center gap-2 px-4 min-h-[44px] border backdrop-blur-md text-xs font-semibold hover:border-[var(--color-accent)] transition-colors shadow-lg"
         style={{
           backgroundColor: 'var(--color-surface-elevated)',
           borderColor: 'var(--color-border)',
-          borderRadius: preset.typography.borderRadius,
+          borderRadius: '9999px',
         }}
       >
-        <Bot className="w-4 h-4" />
-        <span>{isOpen ? (language === 'it' ? 'Chiudi' : 'Close') : 'AI Assistant'}</span>
+        <span
+          className="w-2 h-2 rounded-full shrink-0 animate-pulse"
+          style={{ backgroundColor: 'var(--color-accent)' }}
+          aria-hidden="true"
+        />
+        <Bot className="w-4 h-4 text-[var(--color-accent)]" />
+        <span>{isOpen ? (language === 'it' ? 'Chiudi' : 'Close') : 'Arus AI'}</span>
       </button>
     </div>
   );

@@ -5,18 +5,20 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #090A0F;
-  --color-surface: rgba(17, 19, 27, 0.78);
-  --color-surface-elevated: rgba(23, 26, 36, 0.94);
+  --color-bg: #09090B;
+  --color-surface: rgba(18, 18, 22, 0.80);
+  --color-surface-elevated: rgba(24, 24, 28, 0.94);
   --color-panel-subtle: rgba(255, 255, 255, 0.045);
-  --color-text: #F8FAFC;
-  --color-muted: #94A3B8;
-  --color-accent: #3B82F6;
-  --color-accent-secondary: #E2E8F0;
-  --color-on-accent: #FFFFFF;
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-glow: rgba(59, 130, 246, 0.18);
+  --color-text: #FAFAFA;
+  --color-muted: #B8B8C2;
+  --color-accent: #FFFFFF;
+  --color-accent-secondary: #D4D4D8;
+  --color-on-accent: #09090B;
+  --color-border: rgba(255, 255, 255, 0.11);
+  --color-glow: rgba(255, 255, 255, 0.10);
+  --color-vignette: rgba(9, 10, 15, 0.58);
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --radius-ui: 12px;
@@ -24,17 +26,18 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-bg: #FFFFFF;
+  --color-bg: #FAFAFA;
   --color-surface: rgba(255, 255, 255, 0.88);
-  --color-surface-elevated: rgba(248, 250, 252, 0.98);
-  --color-panel-subtle: rgba(15, 23, 42, 0.04);
-  --color-text: #0F172A;
-  --color-muted: #475569;
-  --color-accent: #2563EB;
-  --color-accent-secondary: #334155;
-  --color-on-accent: #FFFFFF;
-  --color-border: rgba(15, 23, 42, 0.11);
-  --color-glow: rgba(37, 99, 235, 0.12);
+  --color-surface-elevated: rgba(255, 255, 255, 0.98);
+  --color-panel-subtle: rgba(9, 9, 11, 0.04);
+  --color-text: #09090B;
+  --color-muted: #3F3F46;
+  --color-accent: #09090B;
+  --color-accent-secondary: #3F3F46;
+  --color-on-accent: #FAFAFA;
+  --color-border: rgba(9, 9, 11, 0.11);
+  --color-glow: rgba(9, 9, 11, 0.08);
+  --color-vignette: rgba(255, 255, 255, 0.45);
 }
 
 * {

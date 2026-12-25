@@ -21,6 +21,8 @@ import {
 } from '../core/theme';
 import { Language } from '../data/site-data';
 
+export const NAME_FONT_COUNT = 5;
+
 export interface RealtimeInteractionState {
   scrollProgress: number; // 0 to 1
   scrollVelocity: number; // signed velocity from Lenis
@@ -49,6 +51,9 @@ interface ExperienceContextValue {
   setLanguage: (lang: Language) => void;
   activeWorkIndex: number | null;
   setActiveWorkIndex: (index: number | null) => void;
+  nameFontIndex: number;
+  nameFontSwapping: boolean;
+  cycleNameFont: (pulse?: boolean) => void;
   triggerWavePulse: (intensity?: number) => void;
   interactionRef: React.MutableRefObject<RealtimeInteractionState>;
 }
@@ -78,8 +83,6 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (typeof window !== 'undefined') {
       const fromUrl = parsePresetId(new URLSearchParams(window.location.search).get('preset'));
       if (fromUrl) return fromUrl;
-      const fromStorage = parsePresetId(safeReadStorage(PRESET_STORAGE_KEY));
-      if (fromStorage) return fromStorage;
     }
     return DEFAULT_PRESET_ID;
   });
@@ -114,6 +117,50 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     return saved === 'en' ? 'en' : 'it';
   });
   const [activeWorkIndex, setActiveWorkIndexState] = useState<number | null>(null);
+  const [nameFontIndex, setNameFontIndex] = useState<number>(0);
+  const [nameFontSwapping, setNameFontSwapping] = useState<boolean>(false);
+  const nameSwapTimerRef = useRef<number | null>(null);
+
+  const cycleNameFont = React.useCallback(
+    (pulse = false) => {
+      if (pulse) {
+        interactionRef.current.wavePulse = Math.max(interactionRef.current.wavePulse, 0.45);
+      }
+      if (prefersReducedMotion) {
+        setNameFontIndex((prev) => (prev + 1) % NAME_FONT_COUNT);
+        return;
+      }
+      if (nameSwapTimerRef.current !== null) {
+        window.clearTimeout(nameSwapTimerRef.current);
+      }
+      setNameFontSwapping(true);
+      nameSwapTimerRef.current = window.setTimeout(() => {
+        setNameFontIndex((prev) => (prev + 1) % NAME_FONT_COUNT);
+        setNameFontSwapping(false);
+        nameSwapTimerRef.current = null;
+      }, 200);
+    },
+    [prefersReducedMotion]
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (prefersReducedMotion) {
+      setNameFontIndex(0);
+      setNameFontSwapping(false);
+      return;
+    }
+    const interval = window.setInterval(() => {
+      cycleNameFont(false);
+    }, 1900);
+    return () => {
+      window.clearInterval(interval);
+      if (nameSwapTimerRef.current !== null) {
+        window.clearTimeout(nameSwapTimerRef.current);
+        nameSwapTimerRef.current = null;
+      }
+    };
+  }, [prefersReducedMotion, cycleNameFont]);
 
   const interactionRef = useRef<RealtimeInteractionState>({
     scrollProgress: 0,
@@ -235,6 +282,9 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         setLanguage,
         activeWorkIndex,
         setActiveWorkIndex,
+        nameFontIndex,
+        nameFontSwapping,
+        cycleNameFont,
         triggerWavePulse,
         interactionRef,
       }}

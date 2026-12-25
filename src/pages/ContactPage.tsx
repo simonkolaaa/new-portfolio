@@ -9,6 +9,7 @@ import {
   AlertCircle,
   Copy,
   Check,
+  Clock,
 } from 'lucide-react';
 import {
   assetUrl,
@@ -136,7 +137,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <PageShell className="space-y-12">
+    <PageShell className="space-y-8">
       <div>
         <Breadcrumb
           items={[
@@ -146,11 +147,21 @@ export const ContactPage: React.FC = () => {
         />
 
         <div className="space-y-2 max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
             {language === 'it' ? 'Canali diretti' : 'Direct channels'}
           </p>
           <h1 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight">
-            {language === 'it' ? 'Contattami' : 'Get In Touch'}
+            {language === 'it' ? (
+              <>
+                Parliamo del tuo{' '}
+                <span className="font-serif italic font-normal text-[1.12em]">progetto</span>
+              </>
+            ) : (
+              <>
+                Let’s talk about your{' '}
+                <span className="font-serif italic font-normal text-[1.12em]">project</span>
+              </>
+            )}
           </h1>
           <p className="text-sm md:text-base text-[var(--color-muted)] leading-relaxed">
             {language === 'it'
@@ -160,8 +171,8 @@ export const ContactPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Direct Channels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Direct Channels + Availability */}
         <div className="lg:col-span-5 space-y-4">
           <InteractiveCard
             className="p-5 flex flex-wrap items-center justify-between gap-3"
@@ -172,13 +183,13 @@ export const ContactPage: React.FC = () => {
               className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors min-h-[40px]"
             >
               <Mail className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
-              <span className="font-mono text-xs break-all">{CONTACT_EMAIL}</span>
+              <span className="font-sans text-xs font-medium break-all">{CONTACT_EMAIL}</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="px-3 min-h-[40px] border font-mono text-[11px] flex items-center gap-1.5 hover:border-[var(--color-accent)] transition-colors rounded-md"
+              className="px-3 min-h-[38px] border font-sans text-xs font-medium flex items-center gap-1.5 hover:border-[var(--color-accent)] transition-colors rounded-md"
               style={{ borderColor: 'var(--color-border)' }}
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -213,16 +224,45 @@ export const ContactPage: React.FC = () => {
               </InteractiveCard>
             </a>
           </div>
+
+          <InteractiveCard
+            tilt={false}
+            className="p-5 space-y-3"
+            style={{ borderRadius: preset.typography.borderRadius }}
+          >
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text)]">
+              <span
+                className="w-2 h-2 rounded-full shrink-0 animate-pulse"
+                style={{ backgroundColor: 'var(--color-accent)' }}
+              />
+              <span>
+                {language === 'it' ? 'Stato & Disponibilità' : 'Status & Availability'}
+              </span>
+            </div>
+            <p className="text-sm text-[var(--color-muted)] leading-relaxed">
+              {language === 'it'
+                ? 'Disponibile per collaborazioni software, architetture AI e ruoli Full-Stack — Italia & Remoto.'
+                : 'Available for software collaborations, AI architectures, and Full-Stack roles — Italy & Remote.'}
+            </p>
+            <div className="flex items-center gap-2 pt-1 text-xs text-[var(--color-muted)]">
+              <Clock className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+              <span>
+                {language === 'it'
+                  ? 'Risposta tipica entro 24 ore'
+                  : 'Typical reply within 24 hours'}
+              </span>
+            </div>
+          </InteractiveCard>
         </div>
 
-        {/* Right: Form */}
+        {/* Right: Compact Above-the-Fold Form */}
         <div className="lg:col-span-7">
           <InteractiveCard
             tilt={false}
-            className="p-6 md:p-8"
+            className="p-5 md:p-6"
             style={{ borderRadius: preset.typography.borderRadius }}
           >
-            <form onSubmit={handleSubmit} noValidate className="space-y-5 relative">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 relative">
               <div
                 aria-hidden="true"
                 style={{
@@ -245,32 +285,37 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                {topics.map((topic) => {
-                  const active = selectedTopic === topic;
-                  return (
-                    <button
-                      key={topic}
-                      type="button"
-                      onClick={() => setSelectedTopic(topic)}
-                      className="px-3 min-h-[40px] border text-xs font-medium rounded-md transition-colors"
-                      style={{
-                        borderColor: active ? 'var(--color-accent)' : 'var(--color-border)',
-                        backgroundColor: active
-                          ? 'var(--color-accent)'
-                          : 'var(--color-panel-subtle)',
-                        color: active ? 'var(--color-on-accent)' : 'var(--color-muted)',
-                      }}
-                    >
-                      {topic}
-                    </button>
-                  );
-                })}
+              <div className="space-y-1.5">
+                <span className="block font-sans text-xs font-medium text-[var(--color-muted)]">
+                  {language === 'it' ? 'Argomento' : 'Topic'}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {topics.map((topic) => {
+                    const active = selectedTopic === topic;
+                    return (
+                      <button
+                        key={topic}
+                        type="button"
+                        onClick={() => setSelectedTopic(topic)}
+                        className="px-3 min-h-[38px] border text-xs font-medium rounded-md transition-colors"
+                        style={{
+                          borderColor: active ? 'var(--color-accent)' : 'var(--color-border)',
+                          backgroundColor: active
+                            ? 'var(--color-accent)'
+                            : 'var(--color-panel-subtle)',
+                          color: active ? 'var(--color-on-accent)' : 'var(--color-muted)',
+                        }}
+                      >
+                        {topic}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block font-mono text-[11px] text-[var(--color-muted)] mb-1.5">
+                  <label htmlFor="contact-name" className="block font-sans text-xs font-medium text-[var(--color-muted)] mb-1.5">
                     {language === 'it' ? 'Nome' : 'Name'}
                   </label>
                   <input
@@ -292,7 +337,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block font-mono text-[11px] text-[var(--color-muted)] mb-1.5">
+                  <label htmlFor="contact-email" className="block font-sans text-xs font-medium text-[var(--color-muted)] mb-1.5">
                     Email
                   </label>
                   <input
@@ -317,7 +362,7 @@ export const ContactPage: React.FC = () => {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="contact-message" className="block font-mono text-[11px] text-[var(--color-muted)]">
+                  <label htmlFor="contact-message" className="block font-sans text-xs font-medium text-[var(--color-muted)]">
                     {language === 'it' ? 'Messaggio' : 'Message'}
                   </label>
                   <span className="font-mono text-[10px] text-[var(--color-muted)]">
@@ -327,7 +372,7 @@ export const ContactPage: React.FC = () => {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   maxLength={MAX_MESSAGE_LENGTH}
                   required
                   value={formData.message}

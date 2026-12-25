@@ -6,7 +6,6 @@ import { RouterProvider, useRouter } from './context/RouterContext';
 import { SceneCanvas } from './components/canvas/SceneCanvas';
 import { NavbarHUD } from './components/sections/NavbarHUD';
 import { SiteFooter } from './components/sections/SiteFooter';
-import { MoodSwitcher } from './components/ui/MoodSwitcher';
 import { ArusAssistant } from './components/ui/ArusAssistant';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -121,7 +120,6 @@ const PortfolioApp: React.FC = () => {
         <SiteFooter />
       </div>
 
-      {SHOW_3D_SCENE && <MoodSwitcher />}
       {SHOW_ARUS_AI && <ArusAssistant />}
     </div>
   );

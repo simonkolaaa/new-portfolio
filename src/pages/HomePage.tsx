@@ -1,34 +1,66 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
-import { SITE_DATA } from '../data/site-data';
+import { ArrowRight, Mail } from 'lucide-react';
+import { SITE_DATA, TechIconKey } from '../data/site-data';
 import { useExperience } from '../context/ExperienceContext';
 import { RouteLink } from '../context/RouterContext';
 import { HeroMicroDemo } from '../components/ui/HeroMicroDemo';
+import { CaseStudyVisual } from '../components/ui/CaseStudyVisual';
 import { InteractiveCard } from '../components/ui/InteractiveCard';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechIcon } from '../components/ui/TechIcon';
 import { DynamicName } from '../components/ui/DynamicName';
 import { PageShell } from '../components/ui/PageShell';
 
+const STACK_GROUPS: readonly {
+  label: { it: string; en: string };
+  items: { name: string; iconKey: TechIconKey }[];
+}[] = [
+  {
+    label: { it: 'Core', en: 'Core' },
+    items: [
+      { name: 'Python', iconKey: 'python' },
+      { name: 'Flask', iconKey: 'flask' },
+      { name: 'SQL', iconKey: 'sql' },
+    ],
+  },
+  {
+    label: { it: 'Frontend & 3D', en: 'Frontend & 3D' },
+    items: [
+      { name: 'React', iconKey: 'react' },
+      { name: 'TypeScript', iconKey: 'typescript' },
+      { name: 'Tailwind', iconKey: 'tailwind' },
+    ],
+  },
+  {
+    label: { it: 'Systems & Tooling', en: 'Systems & Tooling' },
+    items: [
+      { name: 'Rust', iconKey: 'rust' },
+      { name: 'Go', iconKey: 'go' },
+      { name: 'Git', iconKey: 'git' },
+    ],
+  },
+];
+
 export const HomePage: React.FC = () => {
-  const { preset, language } = useExperience();
+  const { preset, language, prefersReducedMotion } = useExperience();
   const [taglineIndex, setTaglineIndex] = useState(0);
   const taglines = SITE_DATA.hero.taglines[language];
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (prefersReducedMotion) return;
+    const interval = window.setInterval(() => {
       setTaglineIndex((prev) => (prev + 1) % taglines.length);
     }, 3600);
-    return () => clearInterval(interval);
-  }, [taglines.length]);
+    return () => window.clearInterval(interval);
+  }, [taglines.length, prefersReducedMotion]);
 
   return (
-    <PageShell className="space-y-20 md:space-y-24">
-      {/* Executive Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4 md:pt-8">
+    <PageShell className="space-y-20 md:space-y-28">
+      {/* Executive Hero — balanced cleanly within the first desktop fold */}
+      <section className="lg:min-h-[clamp(560px,calc(100svh-172px),740px)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center py-2">
         <div className="lg:col-span-7 space-y-6 min-w-0">
           <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 border font-mono text-[11px] text-[var(--color-muted)]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 border font-sans text-xs font-medium text-[var(--color-muted)]"
             style={{
               borderColor: 'var(--color-border)',
               backgroundColor: 'var(--color-surface)',
@@ -53,20 +85,20 @@ export const HomePage: React.FC = () => {
             {SITE_DATA.hero.summary[language]}
           </p>
 
-          <div className="border-l-2 border-[var(--color-accent)] pl-3.5 py-0.5 min-h-[2rem] flex items-center">
+          <div className="border-l-2 border-[var(--color-accent)] pl-3.5 py-0.5 min-h-[1.85rem] flex items-center">
             <p
               key={taglineIndex}
-              className="tagline-animate font-mono font-medium tracking-tight text-base sm:text-lg md:text-[1.15rem] text-[var(--color-accent)] leading-snug"
+              className="tagline-animate font-mono font-medium tracking-tight text-sm sm:text-base md:text-[1.08rem] text-[var(--color-accent)] leading-snug"
             >
               {taglines[taglineIndex]}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <MagneticButton>
               <RouteLink
                 to="/progetti"
-                className="px-5 min-h-[44px] text-sm font-medium inline-flex items-center gap-2 transition-opacity hover:opacity-90 shadow-lg"
+                className="px-5 min-h-[46px] text-sm font-semibold inline-flex items-center gap-2 transition-opacity hover:opacity-90 shadow-lg"
                 style={{
                   backgroundColor: 'var(--color-accent)',
                   color: 'var(--color-on-accent)',
@@ -82,7 +114,7 @@ export const HomePage: React.FC = () => {
             <MagneticButton strength={0.16}>
               <RouteLink
                 to="/contatti"
-                className="px-5 min-h-[44px] text-sm font-medium border inline-flex items-center gap-2 hover:border-[var(--color-accent)] transition-colors backdrop-blur-sm"
+                className="px-5 min-h-[46px] text-sm font-medium border inline-flex items-center gap-2 hover:border-[var(--color-accent)] transition-colors backdrop-blur-sm"
                 style={{
                   borderColor: 'var(--color-border)',
                   backgroundColor: 'var(--color-surface)',
@@ -93,16 +125,6 @@ export const HomePage: React.FC = () => {
                 <span>{language === 'it' ? 'Contattami' : 'Get in touch'}</span>
               </RouteLink>
             </MagneticButton>
-
-            <a
-              href={SITE_DATA.identity.roadmapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 min-h-[44px] text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>SimonKola Roadmaps</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
@@ -111,15 +133,29 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Multi-Page Bento Hub */}
-      <section className="space-y-6">
+      {/* Case Study Editorial Cards with 16:10 Visual Previews */}
+      <section className="space-y-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
               {language === 'it' ? 'Progetti in evidenza' : 'Featured work'}
             </p>
-            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">
-              {language === 'it' ? 'Case Study selezionati' : 'Selected Case Studies'}
+            <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight">
+              {language === 'it' ? (
+                <>
+                  Case Study{' '}
+                  <span className="font-serif italic font-normal text-[1.12em]">
+                    selezionati
+                  </span>
+                </>
+              ) : (
+                <>
+                  Selected{' '}
+                  <span className="font-serif italic font-normal text-[1.12em]">
+                    Case Studies
+                  </span>
+                </>
+              )}
             </h2>
           </div>
           <RouteLink
@@ -131,34 +167,45 @@ export const HomePage: React.FC = () => {
           </RouteLink>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SITE_DATA.selectedWorks.map((work) => (
-            <RouteLink key={work.id} to={`/progetti/${work.id}`} className="block group">
+            <RouteLink key={work.id} to={`/progetti/${work.id}`} className="block group h-full">
               <InteractiveCard
-                className="p-6 h-full flex flex-col justify-between gap-5 group-hover:border-[var(--color-accent)]"
+                className="h-full flex flex-col justify-between group-hover:border-[var(--color-accent)]"
                 style={{ borderRadius: preset.typography.borderRadius }}
               >
-                <div className="space-y-2.5">
-                  <div className="font-mono text-[11px] text-[var(--color-accent)]">
-                    {work.index} · {work.year}
+                <div>
+                  <CaseStudyVisual workId={work.id} />
+
+                  <div className="p-5 sm:p-6 space-y-2.5">
+                    <div className="font-mono text-[11px] text-[var(--color-accent)]">
+                      {work.index} · {work.year}
+                    </div>
+                    <h3 className="font-display text-lg font-bold tracking-tight leading-snug line-clamp-1 group-hover:text-[var(--color-accent)] transition-colors">
+                      {work.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[var(--color-muted)] leading-relaxed line-clamp-2">
+                      {work.subtitle[language]}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-bold tracking-tight group-hover:text-[var(--color-accent)] transition-colors">
-                    {work.title}
-                  </h3>
-                  <p className="text-xs md:text-sm text-[var(--color-muted)] leading-relaxed">
-                    {work.subtitle[language]}
-                  </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border)]">
-                  <div className="flex items-center gap-2">
-                    {work.stack.slice(0, 3).map((t) =>
-                      t.iconKey ? (
-                        <TechIcon key={t.name} iconKey={t.iconKey} className="w-4 h-4" />
-                      ) : null
-                    )}
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[var(--color-border)] flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {work.stack.slice(0, 3).map((t) => (
+                      <span
+                        key={t.name}
+                        className="px-2 py-0.5 rounded-md border font-sans text-[11px] font-medium text-[var(--color-muted)]"
+                        style={{
+                          borderColor: 'var(--color-border)',
+                          backgroundColor: 'var(--color-panel-subtle)',
+                        }}
+                      >
+                        {t.name}
+                      </span>
+                    ))}
                   </div>
-                  <span className="font-mono text-[11px] text-[var(--color-text)] inline-flex items-center gap-1">
+                  <span className="font-sans text-xs font-semibold text-[var(--color-text)] inline-flex items-center gap-1 shrink-0">
                     {language === 'it' ? 'Apri' : 'Open'}
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--color-accent)] transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -169,7 +216,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Compact Overview Bento: About + Core Stack */}
+      {/* Compact Overview Bento: About + Grouped Core Stack */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <RouteLink to="/chi-sono" className="lg:col-span-5 block group">
           <InteractiveCard
@@ -177,21 +224,25 @@ export const HomePage: React.FC = () => {
             style={{ borderRadius: preset.typography.borderRadius }}
           >
             <div className="flex items-center gap-4">
-              <img
-                src={SITE_DATA.identity.avatar}
-                alt={SITE_DATA.identity.fullName}
-                width={64}
-                height={64}
-                loading="lazy"
-                className="w-16 h-16 rounded-xl object-cover border shrink-0"
+              <div
+                className="w-16 h-16 rounded-xl overflow-hidden border shrink-0"
                 style={{ borderColor: 'var(--color-border)' }}
-              />
+              >
+                <img
+                  src={SITE_DATA.identity.avatar}
+                  alt={SITE_DATA.identity.fullName}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-[50%_18%] scale-[1.45] saturate-[0.9]"
+                />
+              </div>
               <div>
-                <div className="font-mono text-[11px] text-[var(--color-accent)]">
+                <div className="font-sans text-xs font-medium text-[var(--color-accent)]">
                   {language === 'it' ? 'Profilo' : 'Profile'}
                 </div>
                 <h2 className="font-display text-xl font-bold tracking-tight">
-                  {language === 'it' ? 'Chi Sono & Percorso' : 'About & Timeline'}
+                  {language === 'it' ? 'Chi Sono & Approccio' : 'About & Approach'}
                 </h2>
               </div>
             </div>
@@ -199,7 +250,7 @@ export const HomePage: React.FC = () => {
               {SITE_DATA.about.message[language]}
             </p>
             <span className="text-sm font-medium inline-flex items-center gap-1.5 text-[var(--color-text)]">
-              <span>{language === 'it' ? 'Scopri il percorso' : 'Read full background'}</span>
+              <span>{language === 'it' ? 'Scopri il profilo' : 'Read full profile'}</span>
               <ArrowRight className="w-4 h-4 text-[var(--color-accent)] transition-transform group-hover:translate-x-0.5" />
             </span>
           </InteractiveCard>
@@ -207,41 +258,50 @@ export const HomePage: React.FC = () => {
 
         <RouteLink to="/competenze" className="lg:col-span-7 block group">
           <InteractiveCard
-            className="p-6 h-full flex flex-col justify-between gap-6 group-hover:border-[var(--color-accent)]"
+            className="p-6 h-full flex flex-col justify-between gap-5 group-hover:border-[var(--color-accent)]"
             style={{ borderRadius: preset.typography.borderRadius }}
           >
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <div className="font-mono text-[11px] text-[var(--color-accent)]">
-                  Core Stack
-                </div>
-                <h2 className="font-display text-xl font-bold tracking-tight">
-                  {language === 'it' ? 'Tecnologie & Soft Skills' : 'Technologies & Soft Skills'}
-                </h2>
+            <div>
+              <div className="font-sans text-xs font-medium text-[var(--color-accent)]">
+                Core Stack
               </div>
-              <ArrowRight className="w-4 h-4 text-[var(--color-accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
+              <h2 className="font-display text-xl font-bold tracking-tight">
+                {language === 'it' ? 'Tecnologie & Soft Skills' : 'Technologies & Soft Skills'}
+              </h2>
             </div>
 
-            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
-              {SITE_DATA.skills.technical.map((skill) => (
-                <div
-                  key={skill.name}
-                  title={skill.name}
-                  className="aspect-square flex items-center justify-center border rounded-xl transition-transform group-hover:scale-[1.03]"
-                  style={{
-                    borderColor: 'var(--color-border)',
-                    backgroundColor: 'var(--color-panel-subtle)',
-                  }}
-                >
-                  <TechIcon iconKey={skill.iconKey} className="w-5 h-5" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {STACK_GROUPS.map((grp) => (
+                <div key={grp.label.en} className="space-y-2">
+                  <div className="font-sans text-[11px] font-semibold text-[var(--color-muted)] uppercase tracking-wider">
+                    {grp.label[language]}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {grp.items.map((item) => (
+                      <span
+                        key={item.name}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium text-[var(--color-text)]"
+                        style={{
+                          borderColor: 'var(--color-border)',
+                          backgroundColor: 'var(--color-panel-subtle)',
+                        }}
+                      >
+                        <TechIcon iconKey={item.iconKey} colored={false} className="w-3.5 h-3.5 text-[var(--color-muted)] group-hover:text-[var(--color-accent)] transition-colors" />
+                        <span>{item.name}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
 
-            <span className="text-sm font-medium text-[var(--color-muted)]">
-              {language === 'it'
-                ? 'Esplora stack tecnico e competenze trasversali →'
-                : 'Explore technical stack and soft skills →'}
+            <span className="text-sm font-medium inline-flex items-center gap-1.5 text-[var(--color-text)]">
+              <span>
+                {language === 'it'
+                  ? 'Esplora stack tecnico e competenze trasversali'
+                  : 'Explore technical stack and soft skills'}
+              </span>
+              <ArrowRight className="w-4 h-4 text-[var(--color-accent)] transition-transform group-hover:translate-x-0.5" />
             </span>
           </InteractiveCard>
         </RouteLink>
@@ -254,10 +314,18 @@ export const HomePage: React.FC = () => {
         style={{ borderRadius: preset.typography.borderRadius }}
       >
         <div className="space-y-2 max-w-xl">
-          <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">
-            {language === 'it'
-              ? 'Hai un progetto o un’opportunità in mente?'
-              : 'Have a project or role in mind?'}
+          <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight">
+            {language === 'it' ? (
+              <>
+                Hai un progetto in{' '}
+                <span className="font-serif italic font-normal text-[1.12em]">mente?</span>
+              </>
+            ) : (
+              <>
+                Have a project in{' '}
+                <span className="font-serif italic font-normal text-[1.12em]">mind?</span>
+              </>
+            )}
           </h2>
           <p className="text-sm md:text-base text-[var(--color-muted)]">
             {language === 'it'
@@ -268,7 +336,7 @@ export const HomePage: React.FC = () => {
         <MagneticButton>
           <RouteLink
             to="/contatti"
-            className="px-6 min-h-[46px] text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shadow-lg"
+            className="px-6 min-h-[46px] text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shadow-lg"
             style={{
               backgroundColor: 'var(--color-accent)',
               color: 'var(--color-on-accent)',

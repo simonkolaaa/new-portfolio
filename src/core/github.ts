@@ -50,6 +50,10 @@ export interface LiveGitHubRepo {
 }
 
 const REPO_DESCRIPTION_OVERRIDES: Record<string, { it: string; en: string }> = {
+  'new-portfolio': {
+    it: 'Portfolio personale multi-pagina in React, TypeScript, Three.js/WebGL e GitHub Actions.',
+    en: 'Multi-page personal portfolio built with React, TypeScript, Three.js/WebGL, and GitHub Actions.',
+  },
   strutture: {
     it: 'Raccolta di appunti di informatica e scheletri di progetto full-stack (Flask, React, Astro, Docker).',
     en: 'Collection of Computer Science notes and full-stack project templates (Flask, React, Astro, Docker).',

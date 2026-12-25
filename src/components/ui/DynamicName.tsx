@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useExperience } from '../../context/ExperienceContext';
 
 interface NameFontStyle {
@@ -58,60 +58,18 @@ interface DynamicNameProps {
 }
 
 export const DynamicName: React.FC<DynamicNameProps> = ({ text }) => {
-  const { prefersReducedMotion, triggerWavePulse } = useExperience();
-  const [styleIndex, setStyleIndex] = useState(0);
-  const [swapping, setSwapping] = useState(false);
-  const swapTimerRef = useRef<number | null>(null);
-
-  const cycleFont = (pulse = false) => {
-    if (pulse) {
-      triggerWavePulse(0.45);
-    }
-    if (prefersReducedMotion) {
-      setStyleIndex((prev) => (prev + 1) % NAME_FONT_STYLES.length);
-      return;
-    }
-    if (swapTimerRef.current !== null) {
-      window.clearTimeout(swapTimerRef.current);
-    }
-    setSwapping(true);
-    swapTimerRef.current = window.setTimeout(() => {
-      setStyleIndex((prev) => (prev + 1) % NAME_FONT_STYLES.length);
-      setSwapping(false);
-      swapTimerRef.current = null;
-    }, 200);
-  };
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setStyleIndex(0);
-      setSwapping(false);
-      return;
-    }
-    const interval = window.setInterval(() => {
-      cycleFont(false);
-    }, 1900);
-
-    return () => {
-      window.clearInterval(interval);
-      if (swapTimerRef.current !== null) {
-        window.clearTimeout(swapTimerRef.current);
-        swapTimerRef.current = null;
-      }
-    };
-  }, [prefersReducedMotion]);
-
-  const current = NAME_FONT_STYLES[styleIndex];
+  const { nameFontIndex, nameFontSwapping, cycleNameFont } = useExperience();
+  const current = NAME_FONT_STYLES[nameFontIndex % NAME_FONT_STYLES.length];
 
   return (
     <h1
-      onClick={() => cycleFont(true)}
+      onClick={() => cycleNameFont(true)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          cycleFont(true);
+          cycleNameFont(true);
         }
       }}
       title="Click to switch typeface"
@@ -128,8 +86,8 @@ export const DynamicName: React.FC<DynamicNameProps> = ({ text }) => {
           fontStyle: current.fontStyle,
           letterSpacing: current.letterSpacing,
           fontSize: `${current.fontScale}em`,
-          opacity: swapping ? 0 : 1,
-          filter: swapping ? 'blur(4px)' : 'blur(0px)',
+          opacity: nameFontSwapping ? 0 : 1,
+          filter: nameFontSwapping ? 'blur(4px)' : 'blur(0px)',
         }}
       >
         {text}
