@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Simon Kola</title>
+    <meta name="description" content="Informativa sulla privacy GDPR di simonkolaaa.github.io (Simon Kola)." />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #090a0f;
+        --surface: #11131b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: rgba(148, 163, 184, 0.16);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #ffffff;
+          --surface: #f8fafc;
+          --text: #0f172a;
+          --muted: #475569;
+          --border: rgba(15, 23, 42, 0.12);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: clamp(1.5rem, 4vw, 3rem);
+      }
+      a { color: var(--text); text-underline-offset: 3px; }
+      h1 { font-size: clamp(1.75rem, 4vw, 2.4rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+      h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
+      .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+      .back { display: inline-block; margin-bottom: 1.5rem; font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); }
+      hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+      ul { padding-left: 1.25rem; }
+      li { margin-bottom: 0.45rem; color: var(--muted); }
+      strong { color: var(--text); }
+      p { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">← Torna al portfolio / Back to portfolio</a>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Ultimo aggiornamento: 2026 · Titolare: Simon Kola (Italia) · <a href="mailto:simonkola.lavoro@gmail.com">simonkola.lavoro@gmail.com</a></p>
+
+      <h2>1. Titolare del trattamento (IT)</h2>
+      <p>Il titolare del trattamento dei dati personali raccolti tramite <strong>simonkolaaa.github.io</strong> è <strong>Simon Kola</strong> (Italia), raggiungibile all’indirizzo <a href="mailto:simonkola.lavoro@gmail.com">simonkola.lavoro@gmail.com</a>.</p>
+
+      <h2>2. Dati trattati e finalità</h2>
+      <ul>
+        <li><strong>Navigazione semplice:</strong> il sito utilizza font e icone self-hosted, senza analytics di terze parti né cookie di profilazione.</li>
+        <li><strong>Preferenze tecniche locali (<code>localStorage</code>):</strong> tema (<code>system / light / dark</code>), variante 3D e lingua restano memorizzati esclusivamente nel browser dell’utente.</li>
+        <li><strong>Modulo di contatto (volontario):</strong> nome, email e messaggio sono inviati all’API dedicata (<code>simonkolaaa.pythonanywhere.com/api/contact</code>) previo consenso esplicito e usati solo per rispondere alla richiesta.</li>
+        <li><strong>Assistente AI Arus (volontario):</strong> le domande inviate nella chat sono elaborate tramite <code>simonkolaaa.pythonanywhere.com/api/arus</code> per fornire informazioni sul portfolio. Evitare di inserire dati sensibili.</li>
+        <li><strong>Profilo e repository GitHub pubbliche (sola lettura):</strong> la pagina <code>/progetti</code> interroga automaticamente le API pubbliche di GitHub (<code>api.github.com</code> e avatar pubblico da <code>avatars.githubusercontent.com</code>) per mostrare la card del profilo e le 6 repository pubbliche aggiornate più di recente di <code>simonkolaaa</code>, senza inviare dati personali né cookie dell’utente.</li>
+      </ul>
+
+      <h2>3. Base giuridica e conservazione</h2>
+      <p>Il trattamento dei dati inviati tramite modulo di contatto si basa sul consenso esplicito dell’interessato (Art. 6.1.a GDPR). I messaggi sono conservati per il tempo necessario a gestire la conversazione.</p>
+
+      <h2>4. Diritti dell’interessato (Art. 15–22 GDPR)</h2>
+      <p>È possibile richiedere in qualsiasi momento accesso, rettifica o cancellazione dei dati scrivendo a <a href="mailto:simonkola.lavoro@gmail.com">simonkola.lavoro@gmail.com</a>.</p>
+
+      <hr />
+
+      <h2>English Summary (EN)</h2>
+      <p><strong>Data Controller:</strong> Simon Kola (Italy) — <a href="mailto:simonkola.lavoro@gmail.com">simonkola.lavoro@gmail.com</a>.</p>
+      <p>This website loads self-hosted fonts and local assets with zero profiling cookies or third-party analytics. Technical preferences are stored locally in your browser only. The <code>/progetti</code> page performs read-only calls to the public GitHub API (<code>api.github.com</code> and public avatar from <code>avatars.githubusercontent.com</code>) to display the public profile card and 6 most recently updated public repositories without sending personal user data or cookies. Data submitted through the contact form or Arus AI Assistant is processed solely to respond to your inquiry under GDPR (EU Reg. 2016/679).</p>
+      <p><a href="./cookie-policy.html">Leggi la Cookie Policy →</a></p>
+    </main>
+  </body>
+</html>

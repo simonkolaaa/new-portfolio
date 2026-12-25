@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Simon Kola — Creative Full-Stack Developer, AI Architect & Digital Designer. Portfolio professionale in React, TypeScript, Three.js e WebGL."
+    />
+    <meta name="author" content="Simon Kola" />
+    <meta name="theme-color" content="#090A0F" />
+    <link rel="canonical" href="https://simonkolaaa.github.io/new-portfolio/" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://simonkolaaa.github.io/new-portfolio/" />
+    <meta property="og:title" content="Simon Kola — Software Developer & AI Architect" />
+    <meta
+      property="og:description"
+      content="Portfolio professionale di Simon Kola: Paperclip AI Agent System, Simon Kola Design, sistemi in Python, React, TypeScript, Rust e Go."
+    />
+    <meta property="og:image" content="https://simonkolaaa.github.io/new-portfolio/simonkola.png" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Simon Kola — Software Developer & AI Architect" />
+    <meta
+      name="twitter:description"
+      content="Portfolio professionale di Simon Kola con scena WebGL monocromatica minimale e progetti full-stack."
+    />
+    <meta name="twitter:image" content="https://simonkolaaa.github.io/new-portfolio/simonkola.png" />
+
+    <title>Simon Kola — Software Developer &amp; AI Architect</title>
+
+    <!-- Inline anti-flash theme script (runs before first paint, zero external requests) -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
+          var stored = window.localStorage.getItem('sk_theme_mode');
+          var mode =
+            urlTheme === 'light' || urlTheme === 'dark' || urlTheme === 'system'
+              ? urlTheme
+              : stored === 'light' || stored === 'dark' || stored === 'system'
+                ? stored
+                : 'dark';
+          var sysDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'system' ? (sysDark ? 'dark' : 'light') : mode;
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.style.backgroundColor = resolved === 'dark' ? '#090A0F' : '#FFFFFF';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'dark' ? '#090A0F' : '#FFFFFF');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Simon Kola",
+            "url": "https://simonkolaaa.github.io/new-portfolio/",
+            "email": "mailto:simonkola.lavoro@gmail.com",
+            "jobTitle": "Creative Full-Stack Developer, AI Architect & Digital Designer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IT"
+            },
+            "sameAs": [
+              "https://github.com/simonkolaaa",
+              "https://www.instagram.com/simonkolaaa/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Simon Kola — Portfolio",
+            "url": "https://simonkolaaa.github.io/new-portfolio/",
+            "inLanguage": ["it", "en"]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

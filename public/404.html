@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Pagina non trovata | Simon Kola</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <script>
+      (function () {
+        var rawPath = window.location.pathname;
+        var base = rawPath.toLowerCase().indexOf('/new-portfolio') === 0 ? '/new-portfolio' : '';
+        var appPath = rawPath.slice(base.length).toLowerCase().replace(/\/+$/, '') || '/';
+        var isSpaRoute =
+          appPath === '/chi-sono' ||
+          appPath === '/progetti' ||
+          appPath === '/competenze' ||
+          appPath === '/contatti' ||
+          appPath.indexOf('/progetti/') === 0;
+        if (isSpaRoute) {
+          try {
+            window.sessionStorage.setItem(
+              'sk_spa_redirect',
+              rawPath + window.location.search
+            );
+          } catch (e) {}
+          window.location.replace(base + '/');
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #090a0f;
+        --surface: #11131b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --on-accent: #ffffff;
+        --border: rgba(148, 163, 184, 0.16);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #ffffff;
+          --surface: #f8fafc;
+          --text: #0f172a;
+          --muted: #475569;
+          --on-accent: #ffffff;
+          --border: rgba(15, 23, 42, 0.12);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      main {
+        max-width: 480px;
+        width: 100%;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .code {
+        font-family: ui-monospace, monospace;
+        font-size: clamp(3.5rem, 14vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1;
+        margin: 0 0 0.75rem;
+      }
+      h1 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+      p { color: var(--muted); margin: 0 0 2rem; line-height: 1.6; }
+      a {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: #2563eb;
+        color: var(--on-accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code">404</div>
+      <h1>Pagina non trovata</h1>
+      <p>La risorsa richiesta non esiste o è stata spostata. Torna alla home del portfolio di Simon Kola.</p>
+      <a href="/new-portfolio/">Torna alla Home</a>
+    </main>
+  </body>
+</html>
